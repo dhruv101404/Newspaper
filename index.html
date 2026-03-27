@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Daily News</title>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #1a1208;
+      --ink-light: #3d3020;
+      --paper: #f5f0e8;
+      --paper-dark: #e8e0cc;
+      --rule: #2a1f0e;
+      --accent: #8b1a1a;
+      --column-gap: 2rem;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #c8bfa8;
+      font-family: 'Source Serif 4', Georgia, serif;
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .newspaper {
+      background: var(--paper);
+      max-width: 960px;
+      margin: 0 auto;
+      box-shadow: 4px 4px 0 #8a7a60, 8px 8px 0 #6b5d45, 0 0 40px rgba(0,0,0,0.4);
+      padding: 0;
+      position: relative;
+    }
+
+    /* Masthead */
+    .masthead {
+      border-bottom: 4px double var(--rule);
+      padding: 1.5rem 2rem 1rem;
+      text-align: center;
+      background: var(--paper);
+      position: relative;
+    }
+
+    .masthead::before {
+      content: '';
+      display: block;
+      border-top: 1px solid var(--rule);
+      margin-bottom: 0.4rem;
+    }
+
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      font-family: 'Source Serif 4', serif;
+      margin-bottom: 0.5rem;
+    }
+
+    .newspaper-title {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      line-height: 1;
+      margin: 0.3rem 0 0.5rem;
+    }
+
+    .masthead-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 0.25rem 0;
+      margin-top: 0.3rem;
+    }
+
+    /* Content area */
+    .content {
+      padding: 0 2rem 2rem;
+    }
+
+    /* Section header */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 1.6rem 0 0.9rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    .section-rule {
+      flex: 1;
+      height: 2px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--rule) 0, var(--rule) 6px,
+        transparent 6px, transparent 10px
+      );
+    }
+
+    hr.section-divider {
+      border: none;
+      border-top: 3px double var(--rule);
+      margin: 1.4rem 0 0;
+    }
+
+    /* Breaking News */
+    .breaking-label {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.5rem;
+      margin-bottom: 0.5rem;
+      font-family: 'Source Serif 4', serif;
+    }
+
+    .article-body {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+
+    .article-body strong { font-weight: 700; }
+    .article-body em { font-style: italic; }
+    .article-body u { text-decoration: underline; }
+
+    /* Today's Highlight */
+    .highlight-box {
+      background: var(--paper-dark);
+      border-left: 4px solid var(--rule);
+      padding: 1rem 1.2rem;
+      margin: 0.6rem 0;
+    }
+
+    .text-sm { font-size: 0.78rem; color: var(--ink-light); line-height: 1.6; }
+    .text-big { font-size: 1.4rem; font-family: 'Playfair Display', serif; font-weight: 700; line-height: 1.4; margin: 0.3rem 0; }
+
+    .correction-line {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    .correction-line s { color: #888; }
+    .correction-line .arrow { color: var(--accent); font-weight: bold; }
+    .correction-line .new { font-weight: 600; color: var(--accent); }
+
+    /* Weather table */
+    .weather-table {
+      width: 100%;
+      max-width: 360px;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      font-family: 'Source Serif 4', serif;
+      margin-top: 0.6rem;
+    }
+
+    .weather-table th {
+      text-align: left;
+      padding: 0.4rem 1rem 0.4rem 0;
+      font-weight: 700;
+      border-bottom: 2px solid var(--rule);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .weather-table td {
+      padding: 0.35rem 1rem 0.35rem 0;
+      border-bottom: 1px solid var(--paper-dark);
+    }
+
+    .weather-table tr:hover td { background: rgba(139,26,26,0.05); }
+
+    .temp-hot { color: var(--accent); font-weight: 600; }
+    .temp-warm { color: #b35c00; font-weight: 600; }
+
+    /* Read More */
+    .read-more-section { margin-top: 0.6rem; }
+    .read-more-section p { font-size: 0.95rem; line-height: 1.8; }
+    .read-more-section a {
+      color: var(--accent);
+      text-decoration: underline;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .read-more-section a:hover { color: var(--ink); }
+
+    /* Footer */
+    .footer {
+      border-top: 4px double var(--rule);
+      padding: 0.7rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      background: var(--paper-dark);
+    }
+
+    /* Decorative drop cap */
+    .dropcap::first-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 900;
+      float: left;
+      line-height: 0.8;
+      margin: 0.1rem 0.4rem 0 0;
+      color: var(--ink);
+    }
+
+    @media (max-width: 600px) {
+      .content { padding: 0 1rem 1.5rem; }
+      .masthead { padding: 1rem; }
+      .footer { flex-direction: column; gap: 0.3rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<article class="newspaper">
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <span>Vol. XLVII &mdash; No. 112</span>
+      <span>Est. 2024</span>
+      <span>Friday, March 27, 2026</span>
+    </div>
+    <h1 class="newspaper-title">&#x1F4F0; My Daily News</h1>
+    <p class="masthead-sub">Truth &bull; Knowledge &bull; Integrity &bull; Published Every Morning</p>
+  </header>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- Breaking News -->
+    <div class="section-header">
+      <h2>Breaking News</h2>
+      <div class="section-rule"></div>
+    </div>
+    <span class="breaking-label">&#9679; Live Update</span>
+    <p class="article-body dropcap">
+      <strong>Technology</strong> is growing <em>rapidly</em> in today's world.
+      Students are learning <u>HTML</u>, <strong>CSS</strong>, and <em><strong>JavaScript</strong></em>.
+    </p>
+    <hr class="section-divider"/>
+
+    <!-- Today's Highlight -->
+    <div class="section-header">
+      <h2>Today's Highlight</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="highlight-box">
+      <p class="article-body">
+        The formula of water is H<sub>2</sub>O and Einstein's famous equation is E&nbsp;=&nbsp;mc<sup>2</sup>.
+      </p>
+    </div>
+    <p class="text-sm">This is small text</p>
+    <p class="text-big">This is big text</p>
+    <div class="correction-line">
+      <s>Old news</s>
+      <span class="arrow">&rarr;</span>
+      <span class="new">Updated news!</span>
+    </div>
+    <hr class="section-divider"/>
+
+    <!-- Weather Report -->
+    <div class="section-header">
+      <h2>Weather Report</h2>
+      <div class="section-rule"></div>
+    </div>
+    <table class="weather-table">
+      <thead>
+        <tr>
+          <th>City</th>
+          <th>Temp</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Bangalore</td>
+          <td class="temp-warm">28&deg;C</td>
+        </tr>
+        <tr>
+          <td>Delhi</td>
+          <td class="temp-hot">35&deg;C</td>
+        </tr>
+        <tr>
+          <td>Mumbai</td>
+          <td class="temp-warm">30&deg;C</td>
+        </tr>
+      </tbody>
+    </table>
+    <hr class="section-divider"/>
+
+    <!-- Read More -->
+    <div class="section-header">
+      <h2>Read More</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="read-more-section">
+      <p>Visit <a href="https://www.bbc.com/news" target="_blank" rel="noopener">BBC News</a></p>
+    </div>
+
+  </div><!-- /content -->
+
+  <footer class="footer">
+    <span>&copy; 2026 My Daily News</span>
+    <span>All Rights Reserved</span>
+    <span>Printed &amp; Published by My Daily News Co.</span>
+  </footer>
+
+</article>
+
+</body>
+</html>
